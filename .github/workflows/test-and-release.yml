@@ -22,13 +22,13 @@ jobs:
         with:
           submodules: recursive
           fetch-depth: 2
-      - name: Use Python 3.12
+      - name: Use Python 3.13
         if: ${{ matrix.os != 'windows-latest' }}
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
-          python-version: '3.12'
+          python-version: '3.13'
       - name: Use node ${{ matrix.node }} ${{ matrix.arch }}
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
           architecture: ${{ matrix.arch }}

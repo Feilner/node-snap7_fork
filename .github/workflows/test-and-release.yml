@@ -13,23 +13,22 @@ jobs:
         exclude:
           - { os: ubuntu-latest, arch: x86 }
           - { os: macos-latest, arch: x86 }
-          - { os: windows-latest, arch: x86, node: 26 }
+          - { os: windows-latest, arch: x86 }
     runs-on: ${{ matrix.os }}
     name: ${{ matrix.os }} / Node ${{ matrix.node }} ${{ matrix.arch }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           submodules: recursive
           fetch-depth: 2
-      # Force Python to 3.10 until prebuild updates to node-gyp 10
-      - name: Use Python 3.10
+      - name: Use Python 3.12
         if: ${{ matrix.os != 'windows-latest' }}
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v5
         with:
-          python-version: '3.10'
+          python-version: '3.12'
       - name: Use node ${{ matrix.node }} ${{ matrix.arch }}
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: ${{ matrix.node }}
           architecture: ${{ matrix.arch }}

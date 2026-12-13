@@ -18,21 +18,21 @@
     "name": "Mathias Küsel"
   },
   "engines": {
-    "node": "16 || 18 || 20 || 22 || 24 || 26"
+    "node": "18 || 20 || 22 || 24 || 26"
   },
   "license": "MIT",
   "readmeFilename": "README.md",
   "dependencies": {
     "nan": "^2.23.0",
-    "bindings": "^1.5.0",
-    "prebuild-install": "^7.1.2"
+    "node-gyp-build": "^4.8.4"
   },
   "devDependencies": {
-    "prebuild": "^13.0.1",
-    "prebuild-ci": "^4.0.0"
+    "node-gyp": "^11.0.0",
+    "prebuildify": "^6.0.1"
   },
   "scripts": {
-    "install": "prebuild-install || node-gyp rebuild",
-    "test": "prebuild-ci"
+    "install": "node-gyp-build",
+    "build": "node-gyp rebuild",
+    "prebuild": "prebuildify --strip"
   }
 }
